@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}Design Results - Gruha Alankara{% endblock %}
+
+{% block extra_css %}
+<style>
+    .result-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px 0;
+    }
+    
+    .room-image {
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    
+    .style-badge {
+        font-size: 1rem;
+        padding: 8px 16px;
+    }
+    
+    .color-swatch {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 10px;
+        border: 2px solid #dee2e6;
+    }
+    
+    .furniture-card {
+        border: none;
+        border-radius: 10px;
+        transition: all 0.3s;
+    }
+    
+    .furniture-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .audio-player {
+        background: #f8f9fa;
+        border-radius: 15px;
+        padding: 20px;
+    }
+    
+    .insight-box {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 15px;
+        padding: 20px;
+    }
+    
+    .budget-box {
+        background: #d4edda;
+        border-radius: 10px;
+        padding: 15px;
+        text-align: center;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Result Header -->
+<div class="result-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h1><i class="fas fa-palette me-2"></i>Design Results</h1>
+                <p class="mb-0">AI-powered interior design recommendations</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="{{ url_for('upload') }}" class="btn btn-light">
+                    <i class="fas fa-plus me-2"></i>New Design
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-4">
+    {% set data = recommendations|fromjson %}
+    
+    <div class="row g-4">
+        <!-- Room Image -->
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="mb-3">Your Room</h5>
+                    <img src="{{ url_for('uploaded_file', filename=filename) }}" alt="Room Image" class="room-image img-fluid w-100">
+                    <div class="mt-3">
+                        <span class="badge bg-primary fs-6">
+                            <i class="fas fa-home me-1"></i>{{ room_type|replace('_', ' ')|title }}
+                        </span>
+                        <span class="badge bg-success style-badge">
+                            <i class="fas fa-paint-brush me-1"></i>{{ data.style|default('Modern') }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Audio Player -->
+            {% if audio_file %}
+            <div class="card border-0 shadow-sm mt-3">
+                <div class="card-body">
+                    <h5 class="mb-3"><i class="fas fa-volume-up text-primary me-2"></i>Listen to Recommendations</h5>
+                    <div class="audio-player">
+                        <audio controls class="w-100">
+                            <source src="{{ url_for('play_audio', filename=audio_file) }}" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Design Details -->
+        <div class="col-lg-7">
+            <!-- Color Scheme -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <h4 class="mb-3"><i class="fas fa-palette text-primary me-2"></i>Color Scheme</h4>
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <div class="color-swatch" style="background: #f8f9fa;"></div>
+{{ data.get('color_scheme', {}).get('primary', 'White') }}
+                            <small class="text-muted">Primary</small>
+                        </div>
+                        <div class="col-4">
+                            <div class="color-swatch" style="background: #6c757d;"></div>
+{{ data.get('color_scheme', {}).get('secondary', 'Gray') }}
+                            <small class="text-muted">Secondary</small>
+                        </div>
+                        <div class="col-4">
+                            <div class="color-swatch" style="background: #ffc107;"></div>
+{{ data.color_scheme.accent|default('Gold') }}
+                            <small class="text-muted">Accent</small>
+                        </div>
+                    </div>
+                    <p class="mt-3 text-muted">{{ data.color_scheme.description|default('A balanced color palette') }}</p>
+                </div>
+            </div>
+            
+            <!-- Furniture Recommendations -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <h4 class="mb-3"><i class="fas fa-couch text-success me-2"></i>Furniture Recommendations</h4>
+                    <div class="row g-3">
+                        {% for item in data.furniture|default([]) %}
+                        <div class="col-md-6">
+                            <div class="card furniture-card bg-light">
+                                <div class="card-body">
+                                    <h6 class="mb-1">{{ item.item }}</h6>
+                                    <p class="mb-0 text-muted small">{{ item.suggestion }}</p>
+                                    <span class="badge bg-{{ 'success' if item.priority == 'Essential' else 'secondary' }} mt-2">
+                                        {{ item.priority }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Budget -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <h4 class="mb-3"><i class="fas fa-dollar-sign text-warning me-2"></i>Estimated Budget</h4>
+                    <div class="budget-box">
+                        <h3 class="mb-0 text-success">{{ data.budget_range|default('$2,000 - $10,000') }}</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AI Insights -->
+            {% if data.ai_insights %}
+            <div class="insight-box mb-4">
+                <h4 class="mb-3"><i class="fas fa-lightbulb me-2"></i>AI Insights</h4>
+                <ul class="mb-0">
+                    {% for insight in data.ai_insights %}
+                    <li class="mb-2">{{ insight }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+            
+            <!-- Actions -->
+            <div class="d-flex gap-2">
+                <a href="{{ url_for('upload') }}" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>New Design
+                </a>
+                <a href="{{ url_for('history') }}" class="btn btn-outline-primary">
+                    <i class="fas fa-history me-2"></i>View History
+                </a>
+                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-home me-2"></i>Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

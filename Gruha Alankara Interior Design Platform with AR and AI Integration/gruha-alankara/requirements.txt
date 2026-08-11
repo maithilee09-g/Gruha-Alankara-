@@ -1,0 +1,27 @@
+# Gruha Alankara - Interior Design Platform with AR and AI Integration
+# Requirements for Python 3.8+
+
+# Web Framework
+Flask==2.3.3
+Flask-SQLAlchemy==3.0.5
+
+# Database
+SQLAlchemy==2.0.21
+
+# AI - Deep Learning & Transformers
+torch>=2.0.0
+transformers>=4.32.0
+Pillow>=10.0.0
+
+# Agentic AI
+langchain==0.0.279
+langchain-community==0.0.1
+litellm==1.40.0
+
+# Text to Speech
+gTTS==2.3.2
+
+# Utilities
+python-dotenv==1.0.0
+werkzeug==2.3.7
+

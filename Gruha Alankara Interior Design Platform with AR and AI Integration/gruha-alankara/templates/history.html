@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}History - Gruha Alankara{% endblock %}
+
+{% block extra_css %}
+<style>
+    .history-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px 0;
+    }
+    
+    .history-card {
+        border: none;
+        border-radius: 15px;
+        transition: all 0.3s;
+        overflow: hidden;
+    }
+    
+    .history-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    
+    .history-image {
+        height: 200px;
+        object-fit: cover;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- History Header -->
+<div class="history-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="mb-2"><i class="fas fa-history me-3"></i>Design History</h1>
+                <p class="mb-0">View all your previous design recommendations</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="{{ url_for('upload') }}" class="btn btn-light">
+                    <i class="fas fa-plus me-2"></i>New Design
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5">
+    {% if designs %}
+    <div class="row g-4">
+        {% for design in designs %}
+        {% set design_data = design.suggested_design|fromjson %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card history-card shadow-sm h-100">
+                <img src="{{ url_for('uploaded_file', filename=design.image_name) }}" 
+                     alt="Room" class="history-image w-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <span class="badge bg-primary">
+                            <i class="fas fa-home me-1"></i>
+                            {{ design.detected_room_type|replace('_', ' ')|title }}
+                        </span>
+                        <span class="badge bg-{{ 'success' if design_data.style else 'secondary' }}">
+                            {{ design_data.style|default('N/A') }}
+                        </span>
+                    </div>
+                    <p class="text-muted small mb-3">
+                        <i class="fas fa-clock me-1"></i>
+                        {{ design.upload_time.strftime('%Y-%m-%d %H:%M') }}
+                    </p>
+                    <a href="{{ url_for('result', filename=design.image_name, room_type=design.detected_room_type, recommendations=design.suggested_design) }}" 
+                       class="btn btn-primary w-100">
+                        <i class="fas fa-eye me-2"></i>View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-images fa-5x text-muted mb-4"></i>
+        <h2 class="text-muted">No designs yet</h2>
+        <p class="text-muted mb-4">Upload your first room photo to get AI-powered design recommendations!</p>
+        <a href="{{ url_for('upload') }}" class="btn btn-primary btn-lg">
+            <i class="fas fa-camera me-2"></i>Upload Room Photo
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+

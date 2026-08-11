@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+
+{% block title %}Gruha Alankara - AI Interior Design Platform{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        color: white;
+        padding: 100px 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 30% 50%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+                    radial-gradient(circle at 70% 50%, rgba(118, 75, 162, 0.15) 0%, transparent 50%);
+        z-index: 1;
+    }
+    
+    .hero-section .container {
+        position: relative;
+        z-index: 2;
+    }
+    
+    .feature-card {
+        border: none;
+        border-radius: 15px;
+        transition: all 0.3s;
+        height: 100%;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+    
+    .feature-icon {
+        font-size: 3rem;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1rem;
+    }
+    
+    .how-it-works {
+        padding: 60px 0;
+    }
+    
+    .step-number {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin: 0 auto 1rem;
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .room-badge {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h1 class="display-3 fw-bold mb-4">
+                    <i class="fas fa-home me-3"></i>
+                    <span class="gradient-text">Gruha Alankara</span>
+                </h1>
+                <p class="lead mb-4">
+                    Transform your living spaces with AI-powered interior design recommendations.
+                    Upload a photo of any room and let our intelligent agents suggest the perfect
+                    furniture, colors, and layout for your home.
+                </p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="{{ url_for('upload') }}" class="btn btn-light btn-lg px-5">
+                        <i class="fas fa-camera me-2"></i>Upload Room Photo
+                    </a>
+                    <a href="#how-it-works" class="btn btn-outline-light btn-lg px-5">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">
+            <i class="fas fa-star text-primary me-2"></i>
+            Powerful AI Features
+        </h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card feature-card p-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h4 class="text-center">Room Detection</h4>
+                    <p class="text-muted text-center">
+                        Our AI automatically detects the room type (bedroom, living room, kitchen, office, etc.)
+                        from your uploaded photo using advanced computer vision.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card p-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h4 class="text-center">Agentic AI</h4>
+                    <p class="text-muted text-center">
+                        Powered by advanced AI models, our intelligent agent generates personalized design
+                        recommendations based on your room type and preferences.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card p-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-volume-up"></i>
+                    </div>
+                    <h4 class="text-center">Voice Explanation</h4>
+                    <p class="text-muted text-center">
+                        Listen to AI-generated audio explanations of your design recommendations
+                        using natural text-to-speech technology.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section id="how-it-works" class="how-it-works" style="background: var(--bg-card);">
+    <div class="container">
+        <h2 class="text-center mb-5">
+            <i class="fas fa-question-circle text-primary me-2"></i>
+            How It Works
+        </h2>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="text-center">
+                    <div class="step-number">1</div>
+                    <h5>Upload Photo</h5>
+                    <p class="text-muted">Take a photo of your room and upload it to our platform</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center">
+                    <div class="step-number">2</div>
+                    <h5>AI Analysis</h5>
+                    <p class="text-muted">Our AI detects the room type and analyzes the space</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center">
+                    <div class="step-number">3</div>
+                    <h5>Get Recommendations</h5>
+                    <p class="text-muted">Receive personalized furniture and design suggestions</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center">
+                    <div class="step-number">4</div>
+                    <h5>Listen & Implement</h5>
+                    <p class="text-muted">Hear the recommendations and start designing!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Supported Room Types -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">
+            <i class="fas fa-th-large text-primary me-2"></i>
+            Supported Room Types
+        </h2>
+        <div class="row g-3 justify-content-center">
+            <div class="col-auto">
+                <span class="badge room-badge">
+                    <i class="fas fa-bed me-2"></i>Bedroom
+                </span>
+            </div>
+            <div class="col-auto">
+                <span class="badge room-badge">
+                    <i class="fas fa-couch me-2"></i>Living Room
+                </span>
+            </div>
+            <div class="col-auto">
+                <span class="badge room-badge">
+                    <i class="fas fa-utensils me-2"></i>Kitchen
+                </span>
+            </div>
+            <div class="col-auto">
+                <span class="badge room-badge">
+                    <i class="fas fa-bath me-2"></i>Bathroom
+                </span>
+            </div>
+            <div class="col-auto">
+                <span class="badge room-badge">
+                    <i class="fas fa-briefcase me-2"></i>Office
+                </span>
+            </div>
+            <div class="col-auto">
+                <span class="badge room-badge">
+                    <i class="fas fa-chair me-2"></i>Dining Room
+                </span>
+            </div>
+            <div class="col-auto">
+                <span class="badge room-badge">
+                    <i class="fas fa-car me-2"></i>Garage
+                </span>
+            </div>
+            <div class="col-auto">
+                <span class="badge room-badge">
+                    <i class="fas fa-leaf me-2"></i>Garden
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5" style="background: var(--bg-card);">
+    <div class="container text-center">
+        <h2 class="mb-3">Ready to Transform Your Space?</h2>
+        <p class="text-muted mb-4">Upload your room photo now and get AI-powered design recommendations instantly!</p>
+        <a href="{{ url_for('upload') }}" class="btn btn-primary btn-lg px-5">
+            <i class="fas fa-rocket me-2"></i>Get Started
+        </a>
+    </div>
+</section>
+{% endblock %}
+

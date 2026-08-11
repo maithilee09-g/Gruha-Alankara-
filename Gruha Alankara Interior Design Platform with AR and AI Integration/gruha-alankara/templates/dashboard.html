@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Gruha Alankara{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-header {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        padding: 60px 0;
+        margin-bottom: 40px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .dashboard-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 30% 50%, rgba(102, 126, 234, 0.15) 0%, transparent 50%);
+    }
+    
+    .stat-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 15px;
+        padding: 25px;
+        transition: all 0.3s;
+    }
+    
+    .stat-card:hover {
+        background: var(--bg-card-hover);
+        transform: translateY(-5px);
+        border-color: var(--primary-color);
+    }
+    
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+    
+    .design-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s;
+    }
+    
+    .design-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+    
+    .design-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+    
+    .quick-action {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+        transition: all 0.3s;
+        cursor: pointer;
+        text-decoration: none;
+        display: block;
+    }
+    
+    .quick-action:hover {
+        background: var(--bg-card-hover);
+        border-color: var(--primary-color);
+        transform: translateY(-5px);
+        text-decoration: none;
+    }
+    
+    .quick-action i {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+    }
+    
+    .quick-action h5 {
+        color: var(--text-primary);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Dashboard Header -->
+<div class="dashboard-header">
+    <div class="container position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold">
+                    <i class="fas fa-tachometer-alt me-3"></i>
+                    Welcome, {{ user.username }}!
+                </h1>
+                <p class="lead text-muted">Manage your designs and bookings</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <span class="badge bg-primary fs-6">
+                    <i class="fas fa-calendar me-1"></i>
+                    Member since {{ user.created_at.strftime('%B %Y') }}
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Stats Row -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h3 class="mb-1">{{ designs|length }}</h3>
+                        <p class="text-muted mb-0">Total Designs</p>
+                    </div>
+                    <div class="stat-icon gradient-bg">
+                        <i class="fas fa-palette text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h3 class="mb-1">{{ bookings|length }}</h3>
+                        <p class="text-muted mb-0">Active Bookings</p>
+                    </div>
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <i class="fas fa-calendar-check text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h3 class="mb-1">{{ user.email }}</h3>
+                        <p class="text-muted mb-0">Email</p>
+                    </div>
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <i class="fas fa-envelope text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <h4 class="mb-4">
+        <i class="fas fa-bolt text-primary me-2"></i>
+        Quick Actions
+    </h4>
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <a href="{{ url_for('upload') }}" class="quick-action">
+                <i class="fas fa-camera gradient-text"></i>
+                <h5>Upload Room</h5>
+                <p class="text-muted mb-0">Get AI design recommendations</p>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="{{ url_for('furniture') }}" class="quick-action">
+                <i class="fas fa-couch gradient-text"></i>
+                <h5>Browse Furniture</h5>
+                <p class="text-muted mb-0">View available furniture</p>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="{{ url_for('history') }}" class="quick-action">
+                <i class="fas fa-history gradient-text"></i>
+                <h5>View History</h5>
+                <p class="text-muted mb-0">See past designs</p>
+            </a>
+        </div>
+    </div>
+    
+    <!-- Recent Designs -->
+    <div class="row mb-4">
+        <div class="col-12 d-flex justify-content-between align-items-center">
+            <h4>
+                <i class="fas fa-palette text-primary me-2"></i>
+                Recent Designs
+            </h4>
+            <a href="{{ url_for('history') }}" class="btn btn-sm btn-outline-primary">
+                View All <i class="fas fa-arrow-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+    
+    {% if designs %}
+    <div class="row g-4 mb-5">
+        {% for design in designs[:6] %}
+        <div class="col-md-4">
+            <div class="design-card">
+                <img src="{{ url_for('uploaded_file', filename=design.image_name) }}" 
+                     alt="Room Design" 
+                     class="design-image"
+                     onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
+                <div class="card-body">
+                    <span class="badge bg-primary mb-2">{{ design.detected_room_type|title }}</span>
+                    <p class="text-muted small mb-0">
+                        <i class="fas fa-clock me-1"></i>
+                        {{ design.upload_time.strftime('%Y-%m-%d %H:%M') }}
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="fas fa-palette fa-4x text-muted mb-3"></i>
+        <h5>No designs yet</h5>
+        <p class="text-muted">Upload your first room photo to get started!</p>
+        <a href="{{ url_for('upload') }}" class="btn btn-primary">
+            <i class="fas fa-camera me-2"></i>Upload Room Photo
+        </a>
+    </div>
+    {% endif %}
+    
+    <!-- Bookings Section -->
+    {% if bookings %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <h4>
+                <i class="fas fa-calendar-check text-primary me-2"></i>
+                Your Bookings
+            </h4>
+        </div>
+    </div>
+    <div class="row g-4 mb-5">
+        {% for booking in bookings %}
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h5 class="mb-1">Booking #{{ booking.id }}</h5>
+                            <p class="text-muted mb-0">
+                                <i class="fas fa-calendar me-1"></i>
+                                {{ booking.booking_date.strftime('%Y-%m-%d %H:%M') }}
+                            </p>
+                        </div>
+                        <span class="badge bg-success">Confirmed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
